@@ -15,6 +15,7 @@ public:
     void setOnMoveLeft(Callback callback);
     void setOnMoveRight(Callback callback);
     void setOnRotate(Callback callback);
+    void setOnDrop(Callback callback);
 
     float getDeltaTime() { return GetFrameTime(); }
     TetrisView();
@@ -26,6 +27,7 @@ private:
     Callback onMoveLeft;
     Callback onMoveRight;
     Callback onRotate;
+    Callback onDrop;
 
     int width;
     int height;

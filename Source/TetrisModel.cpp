@@ -54,17 +54,23 @@ void TetrisModel::handleQuit() {
 
 
 void TetrisModel::handleMoveLeft() {
-    if (playfield.checkCollisions(activePiece, -1, 0, 0)) {
+    if (playfield.checkCollisions(activePiece, -1)) {
         return;
     }
     activePiece.x--;
 }
 
 void TetrisModel::handleMoveRight() {
-    if (playfield.checkCollisions(activePiece, 1, 0, 0)) {
+    if (playfield.checkCollisions(activePiece, 1)) {
         return;
     }
     activePiece.x++;
+}
+
+void TetrisModel::handleDrop() {
+    while (!playfield.checkCollisions(activePiece, 0, 1)) {
+        ++activePiece.y;
+    }
 }
 
 void TetrisModel::handleRotate() {
