@@ -8,11 +8,14 @@ public:
     TetrisModel();
     bool getRunning() { return running;}
     void update(float dt);
+
     void handleQuit();
     void handleMoveLeft();
     void handleMoveRight();
     void handleRotate();
     void handleDrop();
+    void handleReset();
+
     Playfield& getPlayfield();
     Piece& getActivePiece();
     Piece& getNextPiece();

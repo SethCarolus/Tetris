@@ -22,7 +22,7 @@ void TetrisView::render(const Playfield& playfield, const Piece& activePiece, co
     if (isGameOver) {
         BeginDrawing();
         ClearBackground(BLACK);
-        DrawText("Game is Over! Press Esc to Exit.",0 , 0, 20, WHITE);
+        DrawText("Game is Over! Press Esc to Exit or U to Reset.",0 , 0, 20, WHITE);
         EndDrawing(); 
         return;
     }
@@ -97,6 +97,10 @@ void TetrisView::handleInput() {
     if (IsKeyPressed(KEY_S)) {
         onDrop();
     }
+
+    if (IsKeyPressed(KEY_U)) {
+        onReset();
+    }
 }
 
 void TetrisView::setOnQuit(Callback callback) {
@@ -117,4 +121,8 @@ void TetrisView::setOnRotate(Callback callback) {
 
 void TetrisView::setOnDrop(Callback callback) {
     onDrop = std::move(callback);
+}
+
+void TetrisView::setOnReset(Callback callback) {
+    onReset = std::move(callback);
 }
