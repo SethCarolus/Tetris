@@ -32,4 +32,8 @@ void TetrisController::bindCallbacks() {
     view.setOnRotate([this] () {
         model.handleRotate();
     });
+
+    view.setOnDrop([this] () {
+        model.handleDrop();
+    });
 }

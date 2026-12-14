@@ -93,6 +93,10 @@ void TetrisView::handleInput() {
     if (IsKeyPressed(KEY_R)) {
         onRotate();
     }
+
+    if (IsKeyPressed(KEY_S)) {
+        onDrop();
+    }
 }
 
 void TetrisView::setOnQuit(Callback callback) {
@@ -109,4 +113,8 @@ void TetrisView::setOnMoveRight(Callback callback) {
 
 void TetrisView::setOnRotate(Callback callback) {
     onRotate = std::move(callback);
+}
+
+void TetrisView::setOnDrop(Callback callback) {
+    onDrop = std::move(callback);
 }

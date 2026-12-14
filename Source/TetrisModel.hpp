@@ -12,6 +12,7 @@ public:
     void handleMoveLeft();
     void handleMoveRight();
     void handleRotate();
+    void handleDrop();
     Playfield& getPlayfield();
     Piece& getActivePiece();
     Piece& getNextPiece();
