@@ -3,6 +3,7 @@
 #include "Playfield.hpp"
 #include "Tetromino.hpp"
 #include "raylib.h"
+#include "./UI/Button.hpp"
 
 #include <array>
 #include <functional>
@@ -34,6 +35,8 @@ private:
     int width;
     int height;
     std::string title;
+
+    Button button;
 };
 
 const std::array<Color, 8>  ColorLUT{

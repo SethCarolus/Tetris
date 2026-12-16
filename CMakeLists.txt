@@ -27,6 +27,8 @@ set(SOURCES
     ./Source/TetrisController.cpp
     ./Source/Tetromino.hpp
     ./Source/Playfield.hpp
+    ./Source/UI/Button.cpp
+    ./Source/UI/Button.hpp
 )
 
 add_executable(${PROJECT_NAME} ${SOURCES})
