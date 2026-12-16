@@ -3,6 +3,7 @@
 #include "Playfield.hpp"
 #include "Tetromino.hpp"
 #include "raylib.h"
+#include "./UI/Button.hpp"
 
 #include <array>
 #include <functional>
@@ -16,6 +17,7 @@ public:
     void setOnMoveRight(Callback callback);
     void setOnRotate(Callback callback);
     void setOnDrop(Callback callback);
+    void setOnReset(Callback callback);
 
     float getDeltaTime() { return GetFrameTime(); }
     TetrisView();
@@ -28,10 +30,13 @@ private:
     Callback onMoveRight;
     Callback onRotate;
     Callback onDrop;
+    Callback onReset;
 
     int width;
     int height;
     std::string title;
+
+    Button button;
 };
 
 const std::array<Color, 8>  ColorLUT{

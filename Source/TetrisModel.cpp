@@ -73,6 +73,21 @@ void TetrisModel::handleDrop() {
     }
 }
 
+void TetrisModel::handleReset() {
+    lastTime = 0;
+
+    playfield = Playfield();
+    bag = Bag();
+    nextBag = Bag();
+
+    activePieceIndex = 0;
+    activePiece = bag[activePieceIndex];
+
+    score = 0;
+
+    gameOver = false;
+}
+
 void TetrisModel::handleRotate() {
     if (playfield.checkCollisions(activePiece, 0, 0, 1)) {
         return;

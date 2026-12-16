@@ -10,7 +10,7 @@ void TetrisController::run() {
     while (model.getRunning()) {
         view.handleInput();
         if (!model.isGameOver()) {
-        model.update(view.getDeltaTime());
+            model.update(view.getDeltaTime());
         }
         view.render(model.getPlayfield(), model.getActivePiece(), model.getNextPiece(), model.getScore(), model.isGameOver());
     }
@@ -35,5 +35,9 @@ void TetrisController::bindCallbacks() {
 
     view.setOnDrop([this] () {
         model.handleDrop();
+    });
+
+    view.setOnReset([this] () {
+        model.handleReset();
     });
 }

@@ -5,7 +5,7 @@
 #include <cstdint>
 
 TetrisView::TetrisView()
-    : width(500), height(800), title("Tetris")
+    : width{500}, height{800}, title{"Tetris"}, button{width / 4, height / 2 - 20, width / 2, 40 , 30, BLACK, WHITE, "RESET"}
 {
     if (!IsWindowReady()) {
         InitWindow(width, height, title.c_str()),
@@ -21,8 +21,8 @@ void TetrisView::render(const Playfield& playfield, const Piece& activePiece, co
 
     if (isGameOver) {
         BeginDrawing();
-        ClearBackground(BLACK);
-        DrawText("Game is Over! Press Esc to Exit.",0 , 0, 20, WHITE);
+        ClearBackground(ColorFromHSV(167, 0.67f, 0.67f));
+        button.draw();
         EndDrawing(); 
         return;
     }
@@ -97,6 +97,8 @@ void TetrisView::handleInput() {
     if (IsKeyPressed(KEY_S)) {
         onDrop();
     }
+
+    button.handleClick();
 }
 
 void TetrisView::setOnQuit(Callback callback) {
@@ -117,4 +119,9 @@ void TetrisView::setOnRotate(Callback callback) {
 
 void TetrisView::setOnDrop(Callback callback) {
     onDrop = std::move(callback);
+}
+
+void TetrisView::setOnReset(Callback callback) {
+    onReset = std::move(callback);
+    button.setOnClick(onReset);
 }
